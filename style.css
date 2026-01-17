@@ -1,0 +1,250 @@
+:root {
+    --sweet-pink: #ff8eb3;
+    --soft-pink: #ffe6f0;
+    --dark-pink: #d43f6d;
+    --night-sky: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+/* Custom Cursor */
+* { 
+    box-sizing: border-box; font-family: 'Mitr', sans-serif; 
+    -webkit-tap-highlight-color: transparent;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff8eb3" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+}
+
+body {
+    margin: 0; height: 100vh; overflow: hidden;
+    background: linear-gradient(135deg, #ffe6f0 0%, #ffb6d5 100%);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 2s ease-in-out;
+}
+
+/* Pre-loader */
+#loader {
+    position: fixed; inset: 0; background: #ffe6f0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 9999; transition: 0.8s;
+}
+.heart-loader { font-size: 50px; animation: heartBeat 1.2s infinite; }
+@keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+/* Card */
+.card {
+    width: 92%; max-width: 380px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    border-radius: 35px; padding: 25px;
+    text-align: center; display: none;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+    border: 1px solid #fff;
+    animation: cardPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card.active { display: block; }
+@keyframes cardPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Game */
+.game-box { height: 200px; background: rgba(255, 255, 255, 0.4); border-radius: 20px; position: relative; overflow: hidden; border: 2px dashed var(--sweet-pink); }
+.game-item { position: absolute; width: 45px; height: 45px; cursor: pointer; }
+
+/* PIN */
+.pin-display { background: #fff; border-radius: 12px; padding: 10px; margin: 15px 0; font-size: 1.5rem; letter-spacing: 8px; color: var(--dark-pink); border: 2px solid var(--soft-pink); min-height: 50px; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-btn { background: #fff; border: none; padding: 15px; border-radius: 50%; font-size: 1.2rem; font-weight: bold; color: var(--dark-pink); box-shadow: 0 4px 10px rgba(0,0,0,0.05); cursor: pointer; }
+
+/* Slide */
+.slide-box { height: 280px; border-radius: 20px; overflow: hidden; position: relative; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: 0.8s; }
+.slide.active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Envelope */
+.env-container { height: 150px; display: flex; align-items: center; justify-content: center; }
+.env-wrapper { width: 160px; height: 100px; background: #ff85a2; border-radius: 0 0 12px 12px; position: relative; transition: 0.6s; cursor: pointer; }
+.env-wrapper.open { transform: scale(1.6) translateY(20px); }
+.env-flap { position: absolute; top: 0; width: 0; height: 0; border-left: 80px solid transparent; border-right: 80px solid transparent; border-top: 65px solid #ff6090; transform-origin: top; transition: 0.5s; z-index: 2; }
+.env-wrapper.open .env-flap { transform: rotateX(180deg); }
+
+.full-letter { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 88%; max-width: 360px; background: #fff; padding: 30px 20px; border-radius: 20px; opacity: 0; transition: 0.5s; z-index: 100; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+.full-letter.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.stamp { position: absolute; top: 15px; right: 15px; width: 60px; height: 75px; border: 2px dashed var(--sweet-pink); padding: 2px; }
+.stamp img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cake */
+.cake-area { height: 160px; position: relative; }
+.cake { width: 120px; height: 70px; background: var(--sweet-pink); border-radius: 12px; margin: 55px auto; position: relative; box-shadow: 0 6px 0 var(--dark-pink); }
+.flame { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 30px; }
+.shinchan { position: absolute; bottom: 0; left: -100px; width: 90px; transition: 1.5s ease; }
+.shinchan.move-in { left: 10px; }
+
+/* Wish Box */
+.wish-container { display: none; margin-top: 15px; }
+#wishText { padding: 12px; border-radius: 25px; border: 1px solid var(--sweet-pink); width: 75%; outline: none; }
+#supportText { height: 20px; color: var(--dark-pink); font-size: 0.8rem; margin-bottom: 5px; opacity: 0; transition: 0.3s; }
+
+/* Stars */
+body.night-mode { background: var(--night-sky); }
+#closeEyes { position: fixed; top: 45%; width: 100%; text-align: center; color: #fff; font-size: 1.6rem; display: none; }
+.rising-star { position: fixed; bottom: -20px; background: gold; border-radius: 50%; box-shadow: 0 0 10px gold; animation: rise 5s linear forwards; }
+@keyframes rise { to { bottom: 105vh; opacity: 0; } }
+
+.main-btn { background: linear-gradient(45deg, var(--sweet-pink), #ff6090); border: none; color: white; padding: 12px 25px; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 96, 144, 0.3); }
+/* คอนเทนเนอร์กล่องอธิษฐาน */
+#wishBox {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+    border: 1.5px dashed var(--sweet-pink);
+    animation: fadeIn 1s ease;
+}
+
+/* ช่องพิมพ์คำอธิษฐานแบบละมุน */
+#wishText {
+    width: 85%;
+    padding: 15px 20px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.9);
+    outline: none;
+    font-size: 1rem;
+    color: var(--dark-pink);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 142, 179, 0.2);
+    transition: all 0.4s ease;
+}
+
+#wishText:focus {
+    border: 2px solid var(--sweet-pink);
+    box-shadow: 0 0 20px rgba(255, 142, 179, 0.4);
+    transform: translateY(-2px);
+}
+
+#wishText::placeholder {
+    color: #ffb6d5;
+    font-style: italic;
+}
+
+/* ข้อความให้กำลังใจที่เด้งขึ้นมา */
+#supportText {
+    height: 25px;
+    color: var(--dark-pink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#supportText.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ปุ่มส่งคำอธิษฐาน (ปุ่มดาว) */
+.star-btn {
+    display: block;
+    margin: 15px auto 0;
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px gold);
+    transition: transform 0.3s ease;
+}
+
+.star-btn:hover {
+    transform: scale(1.2) rotate(15deg);
+}
+/* ล็อกหน้าจอไม่ให้เลื่อนไปมาในมือถือ */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* ป้องกันการไถหน้าจอ */
+    position: fixed;
+}
+
+body {
+    background: linear-gradient(135deg, #ffe6f0 0%, #ffb6d5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* สำหรับ Android ที่มีแถบ Navigation ด้านล่าง */
+    min-height: -webkit-fill-available; 
+}
+
+/* ปรับปรุง Card ให้ยืดหยุ่นตามหน้าจอ */
+.card {
+    /* ใช้หน่วย vmin เพื่อให้ขนาดอ้างอิงตามด้านที่สั้นที่สุดของหน้าจอ */
+    width: 90vw; 
+    max-width: 400px;
+    /* ปรับความสูงให้พอดีกับเนื้อหา แต่ไม่เกินหน้าจอ */
+    max-height: 85vh; 
+    overflow-y: auto; /* ถ้าเนื้อหาเยอะเกินให้เลื่อนขึ้นลงใน Card ได้ */
+    
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* ปรับขนาด Font ให้เหมาะสมกับอุปกรณ์ */
+h1 {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: clamp(0.9rem, 4vw, 1rem);
+}
+
+/* ปรับปรุง Slide Box ให้พอดีทุกหน้าจอ */
+.slide-box {
+    width: 100%;
+    aspect-ratio: 4/5; /* ล็อกสัดส่วนรูปภาพให้สวยงาม */
+    max-height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+/* ปรับปรุง PIN Pad ให้กดง่ายบนมือถือทุกรุ่น */
+.pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.pin-btn {
+    aspect-ratio: 1/1; /* ให้ปุ่มเป็นวงกลมที่สมบูรณ์เสมอ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    border-radius: 50%;
+}
+
+/* Media Query สำหรับหน้าจอที่เล็กมากๆ เช่น iPhone SE */
+@media (max-height: 600px) {
+    .card {
+        padding: 15px;
+    }
+    .slide-box {
+        max-height: 250px;
+    }
+    h1 { margin-top: 5px; }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Happy Birthday My Love 💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="heart-loader">💗</div>
+        <p>กำลังเตรียมความซึ้ง...</p>
+    </div>
+
+    <audio id="bgMusic" loop><source src="hugo-official-mv.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxClick"><source src="click.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxCorrect"><source src="correct.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxFirework"><source src="firework.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxBlow"><source src="blow.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxMagic"><source src="magic.mp3" type="audio/mpeg"></audio>
+
+    <div class="card active" id="p1">
+        <h1>🎮 มาเล่นเกมกันไออ้วน!!</h1>
+        <p>จิ้มหัวใจที่หล่นมาให้ครบ 5 ดวงนะ!</p>
+        <div class="game-box" id="gameBox"></div>
+        <div id="score" class="stat-text">0 / 5</div>
+    </div>
+
+    <div class="card" id="p2">
+        <div class="pin-icon">🔐</div>
+        <h1>ใส่รหัสผ่านสิจ๊ะ</h1>
+        <p id="pinHint">รหัสวันสำคัญของเราไง (วว ดด ปป)</p>
+        <div class="pin-display" id="pinDisplay"></div>
+        <div class="pin-pad" id="pinPad"></div>
+    </div>
+
+    <div class="card" id="p3">
+        <h1>📸 ความทรงจำของเรา</h1>
+        <div class="slide-box">
+            <div class="slide active"><img src="download (1).jpg"></div>
+            <div class="slide"><img src="bfb46d70-949b-483a-9d77-5c8358caefff.jpg"></div>
+            <div class="slide"><img src="4b13774d-5c2a-4a8d-ace1-fe3a3318dc16.jpg"></div>
+        </div>
+    </div>
+
+    <div class="card" id="p4">
+        <h1>💌 มีจดหมายถึงเธอ</h1>
+        <div class="env-container">
+            <div class="env-wrapper" id="env" onclick="openLetter()">
+                <div class="env-flap"></div>
+            </div>
+        </div>
+        <div class="full-letter" id="fullLetter">
+            <div class="stamp"><img src="image copy.png"></div>
+            <h2>HBD My Girl 💖</h2>
+            <p>สุขสันต์วันเกิดนะจ๊ะ มีความสุขมากๆสมหวังในทุกเรื่อง อยู่ให้แกล้งไปนานๆ ขอสิ่งใดก็ให้สมหวังกับสิ่งนั้น ความพยายามไม่เคยทำร้ายคนที่ทุ่มเทให้มันมากพอ ขอให้ไม่ด่าไม่ว่าเรานะวันนี้ ขอบคุณที่อยู่ในทุกช่วงของการเติบโต รักเธอที่สุดในบรมยุค มหายุค รักรักรัก 💗</p>
+            <button class="main-btn" onclick="goToPage('p5')">ไปเป่าเค้กกัน 🎂</button>
+        </div>
+    </div>
+
+    <div class="card" id="p5">
+        <h1>🎂 เป่าเค้กกันนะ!</h1>
+        <div class="cake-area">
+            <img src="image.png" class="shinchan" id="shin">
+            <div class="cake"><div class="flame" id="flame">🔥</div></div>
+        </div>
+        <button class="main-btn" id="blowBtn" onclick="shinchanBlow()">ให้ชินจังช่วยเป่า 💨</button>
+        <div id="wishBox" class="wish-container">
+            <div id="supportText"></div>
+            <input type="text" id="wishText" placeholder="พิมพ์คำอธิษฐาน..." oninput="showSupportMsg()">
+            <button onclick="startFinalSky()" class="star-btn">⭐</button>
+        </div>
+    </div>
+
+    <div id="closeEyes">หลับตานะ...</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
